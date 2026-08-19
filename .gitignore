@@ -1,0 +1,65 @@
+# ============================================================
+# Whatnot Brazza — .gitignore
+# ============================================================
+
+# ---- Secrets (NE JAMAIS commiter) ----
+.env
+*.env
+!.env.example
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---- Environnements virtuels ----
+.venv/
+venv/
+env/
+ENV/
+
+# ---- Base de données locale ----
+*.db
+*.sqlite
+*.sqlite3
+
+# ---- Docker ----
+# (les fichiers docker sont versionnés, on exclut juste les données)
+backend/pgdata/
+
+# ---- Flutter / Dart ----
+**/dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/pubspec.lock
+**/build/
+**/*.class
+**/ios/Pods/
+**/ios/.symlinks/
+**/android/.gradle/
+**/android/local.properties
+**/android/key.properties
+**/*.keystore
+**/*.jks
+
+# ---- IDEs ----
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+
+# ---- Logs ----
+*.log
+logs/

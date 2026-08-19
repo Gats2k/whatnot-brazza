@@ -1,0 +1,27 @@
+# ============================================================
+# Configuration Ruff — Whatnot Brazza Backend
+# ============================================================
+
+line-length = 130
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "I", "UP", "B", "DTZ", "BLE", "RUF"]
+
+ignore = [
+    # B008 : Depends() dans les paramètres = pattern OFFICIEL FastAPI
+    "B008",
+    # BLE001 : catch Exception dans les handlers WebSocket (toléré)
+    "BLE001",
+    # DTZ003 : utcnow() dans les timestamps temps-réel (MVP)
+    "DTZ003",
+    # RUF013 : implicit Optional
+    "RUF013",
+    # B904 : raise ... from err dans les blocs HTTP (verbosité inutile avec HTTPException)
+    "B904",
+    # E712 : comparaison == True avec SQLAlchemy (nécessaire pour les filtres ORM)
+    "E712",
+]
+
+[lint.isort]
+known-first-party = ["app"]
